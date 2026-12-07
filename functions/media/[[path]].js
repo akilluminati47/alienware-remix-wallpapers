@@ -4,9 +4,11 @@ export async function onRequest({ request, next }) {
   const range = request.headers.get('Range');
   const res = await next();
   if (!range || res.status !== 200 || !res.body || request.method !== 'GET') return res;
-  const size = Number(res.headers.get('Content-Length'));
   const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
-  if (!m || !size) return res;
+  if (!m) return res;
+  let size = Number(res.headers.get('Content-Length')), buf = null;
+  if (!size) { buf = new Uint8Array(await res.arrayBuffer()); size = buf.byteLength; }   // no length: buffer (≤ 24 MiB)
+  if (!size) return res;
   let start, end;
   if (m[1] === '') {                       // suffix range: the last N bytes
     const n = Number(m[2]); if (!n) return res;
@@ -16,13 +18,14 @@ export async function onRequest({ request, next }) {
   }
   const h = new Headers(res.headers);
   h.set('Accept-Ranges', 'bytes');
+  h.delete('Content-Encoding');
   if (start >= size || start > end) {
-    res.body.cancel();
+    if (!buf) res.body.cancel();
     return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}`, 'Accept-Ranges': 'bytes' } });
   }
   h.set('Content-Range', `bytes ${start}-${end}/${size}`);
   h.set('Content-Length', String(end - start + 1));
-  const body = start === 0 && end === size - 1 ? res.body : slice(res.body, start, end + 1);
+  const body = buf ? buf.subarray(start, end + 1) : start === 0 && end === size - 1 ? res.body : slice(res.body, start, end + 1);
   return new Response(body, { status: 206, headers: h });
 }
 
