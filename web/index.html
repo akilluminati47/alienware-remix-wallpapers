@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alienware Remix — seamless 4K & ultrawide animated wallpapers (unofficial fan collection)</title>
+<meta name="description" content="{{N_WALLS}} seamless 60 fps animated wallpapers remixed from Alienware art with custom WebGL shaders. 4K and ultrawide, free to download. An unofficial fan project.">
+<meta name="theme-color" content="#05060b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alienware Remix — animated wallpapers that breathe">
+<meta property="og:description" content="{{N_WALLS}} seamless 60 fps loops in 4K and ultrawide. Classic Collection v2.0 out now. Unofficial fan project.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{HERO_POSTER}}" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/app.css?v={{VER}}">
+</head>
+<body>
+<a class="skip" href="#classic">Skip to the wallpapers</a>
+<video class="ambient" src="assets/img/ambient.mp4" muted loop playsinline autoplay aria-hidden="true" tabindex="-1"></video>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Alienware Remix — home">
+    <img src="assets/img/head-96.webp" alt="" width="22" height="28">
+    <span class="brand-word">ALIENWARE<b>REMIX</b></span>
+    <span class="brand-fan">fan project</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#classic">Classic <span class="new">v2.0</span></a>
+    <a href="#originals">Originals</a>
+    <a href="#showroom">Showroom</a>
+    <a href="#making">How it's made</a>
+    <a href="#setup">Set up</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn btn-ghost btn-sm" href="{{REPO}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" aria-label="Now playing">
+  <div class="hero-media">
+    <img class="hero-poster" src="{{HERO_POSTER}}" alt="" fetchpriority="high">
+    <video class="hero-v" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <video class="hero-v" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-hud" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="hero-inner">
+    <p class="kicker"><span class="dot"></span>Classic Collection v2.0 — out now</p>
+    <h1>Wallpapers<br>that <em>breathe.</em></h1>
+    <p class="lede">{{N_WALLS}} Alienware wallpapers, remixed into seamless 60&nbsp;fps loops with hand-written WebGL shaders. Every glow, beam and particle is periodic, so the last frame flows straight back into the first. 4K and ultrawide, free.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#classic">Explore the collection</a>
+      <a class="btn btn-ghost" href="#showroom">See it on a monitor</a>
+    </div>
+  </div>
+  <aside class="np" aria-live="polite">
+    <div class="np-label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Now playing</div>
+    <div class="np-title"><a href="#" class="np-open">—</a></div>
+    <div class="np-meta">—</div>
+    <div class="np-bar" aria-hidden="true"><i></i></div>
+    <div class="np-ctl">
+      <button class="icon-btn np-prev" aria-label="Previous wallpaper"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="icon-btn np-pause" aria-label="Pause"><svg viewBox="0 0 24 24" class="i-pause"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <button class="icon-btn np-next" aria-label="Next wallpaper"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <a class="np-dl btn btn-sm btn-glass" href="#">Download</a>
+    </div>
+  </aside>
+  <a class="scroll-cue" href="#stats" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ═══════════════ STATS ═══════════════ -->
+<section class="stats" id="stats" aria-label="By the numbers">
+  <div class="stat"><b data-count="{{N_WALLS}}">{{N_WALLS}}</b><span>animated wallpapers</span></div>
+  <div class="stat"><b data-count="{{N_FILES}}">{{N_FILES}}</b><span>4K &amp; ultrawide files</span></div>
+  <div class="stat"><b data-count="60">60</b><span>frames per second</span></div>
+  <div class="stat"><b>0</b><span>visible loop seams</span></div>
+  <div class="stat"><b data-count="{{GB}}" data-dec="1">{{GB}}</b><span>GB of full-bitrate video</span></div>
+</section>
+
+<div class="collections">
+<!-- ═══════════════ COLLECTION BAR ═══════════════ -->
+<div class="colbar" id="colbar">
+  <div class="colbar-inner">
+    <div class="seg" role="tablist" aria-label="Collection">
+      <a href="#classic" class="seg-b" data-jump="classic">Classic <small>v2.0</small></a>
+      <a href="#originals" class="seg-b" data-jump="originals">Originals <small>v1.0</small></a>
+    </div>
+    <div class="seg seg-aspect" role="radiogroup" aria-label="Preview aspect">
+      <button class="seg-b on" role="radio" aria-checked="true" data-aspect="wide">16:9</button>
+      <button class="seg-b" role="radio" aria-checked="false" data-aspect="uw">21:9</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CLASSIC ═══════════════ -->
+<section class="col" id="classic">
+  <header class="sec-head reveal">
+    <p class="sec-idx"><span>01</span>Classic Collection · v2.0</p>
+    <h2>The classics, <em>awake.</em></h2>
+    <p class="sec-lede">The ten older Alienware wallpapers — chrome heads, the red HUD, the circuit mandala, the blue mech and both wordmarks. Each was analysed offline first (sub-pixel traced logos, measured ring geometry, segmented heads, a traced circuit network), so the light moves <em>on</em> the art instead of smearing it. Lettering is redrawn exactly and never touched.</p>
+    <div class="sec-actions">
+      <a class="btn btn-primary btn-sm" href="{{REL_V2}}" rel="noopener">All {{N_CLASSIC}} on release v2.0</a>
+    </div>
+  </header>
+  <div class="grid" data-col="classic">
+{{CARDS_CLASSIC}}
+  </div>
+</section>
+
+<!-- ═══════════════ ORIGINALS ═══════════════ -->
+<section class="col" id="originals">
+  <header class="sec-head reveal">
+    <p class="sec-idx"><span>02</span>Originals · v1.0</p>
+    <h2>Where it <em>started.</em></h2>
+    <p class="sec-lede">The Aurora dunes, the Command Center hex grid in three palettes, and the six Alienware Arena wallpapers — the first set of loops.</p>
+    <div class="sec-actions">
+      <a class="btn btn-ghost btn-sm" href="{{REL_V1}}" rel="noopener">All {{N_ORIGINALS}} on release v1.0</a>
+    </div>
+  </header>
+  <div class="grid" data-col="originals">
+{{CARDS_ORIGINALS}}
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════ SHOWROOM ═══════════════ -->
+<section class="showroom" id="showroom">
+  <header class="sec-head reveal">
+    <p class="sec-idx"><span>03</span>Showroom</p>
+    <h2>On the glass.</h2>
+    <p class="sec-lede">Live on an Alienware monitor, rendered in WebGL onto the panel itself — the curved 34″ even bends the picture with its 1800R glass.</p>
+  </header>
+  <div class="sr-stage reveal">
+    <div class="sr-glow" aria-hidden="true"><canvas width="32" height="18"></canvas></div>
+    <div class="monitor" data-mon></div>
+    <div class="sr-floor" aria-hidden="true"></div>
+  </div>
+  <div class="sr-ctl reveal">
+    <div class="seg sr-mons" role="radiogroup" aria-label="Monitor"></div>
+    <p class="sr-cap" aria-live="polite"></p>
+  </div>
+  <div class="sr-rail reveal" role="listbox" aria-label="Wallpaper"></div>
+</section>
+
+<!-- ═══════════════ MAKING OF ═══════════════ -->
+<section class="making" id="making">
+  <header class="sec-head reveal">
+    <p class="sec-idx"><span>04</span>How it's made</p>
+    <h2>Measured first. <em>Then animated.</em></h2>
+    <p class="sec-lede">No AI video, no frame interpolation. Each wallpaper gets its own fragment shader, driven by geometry measured from the original art.</p>
+  </header>
+  <div class="mo-grid">
+    <figure class="mo mo-wide reveal">
+      <img src="assets/img/mo-geometry.webp" alt="Red HUD wallpaper with its measured ring circles, arc fit and traced wordmark overlaid" loading="lazy" decoding="async">
+      <figcaption><b>Sub-pixel geometry.</b> Ring centres refined by radial-profile sharpness, the thick arc fitted from its skeleton, the wordmark traced to an exact signed-distance field. The radar, chasers and packets then light the art's <em>own</em> lines — nothing is drawn off-register.</figcaption>
+    </figure>
+    <figure class="mo reveal">
+      <img src="assets/img/mo-circuit.webp" alt="Circuit Mandala line network coloured by distance along the lines from the head" loading="lazy" decoding="async">
+      <figcaption><b>Distance along the lines.</b> The Circuit Mandala's 260,000-pixel skeleton, coloured by distance travelled from the head. Pulses ride that field, so they follow every branch and curve.</figcaption>
+    </figure>
+    <figure class="mo reveal">
+      <img src="assets/img/mo-segment.webp" alt="Blue Mech wallpaper with the mech and its head segmented" loading="lazy" decoding="async">
+      <figcaption><b>Segmented, never warped.</b> The mech and its head are cut out, so rays and sparks move <em>behind</em> it and never cross the head.</figcaption>
+    </figure>
+    <figure class="mo reveal">
+      <img src="assets/img/mo-motion.webp" alt="Difference between two frames of the Red HUD loop: only light moves" loading="lazy" decoding="async">
+      <figcaption><b>Only light moves.</b> The difference between two frames of Red HUD: the radar wedge, ring dashes, pings and the orange ripple — the drawing itself stays exactly still.</figcaption>
+    </figure>
+    <figure class="mo reveal">
+      <img src="assets/img/mo-sdf.webp" alt="Top: the plate with the wordmark removed. Bottom: the final frame, wordmark redrawn from its traced outline" loading="lazy" decoding="async">
+      <figcaption><b>Lettering, exact.</b> Top: the plate, wordmark removed. Bottom: the final frame, the wordmark redrawn from its traced outline at the output resolution — crisper than the source, and no effect ever touches it.</figcaption>
+    </figure>
+  </div>
+  <ul class="tech reveal">
+    <li><b>Periodic by construction</b><span>every animated term is a function of loop time on a circle — integer-frequency waves, 4D looped noise, crossfaded flows</span></li>
+    <li><b>Zero-shot 2× upscale</b><span>a small network trained per image on its own detail, then supersampled 2× where edges matter</span></li>
+    <li><b>Ultrawide recomposed</b><span>21:9 versions extend the art — mirrored symmetry, rays continued, paper grain synthesised — instead of cropping</span></li>
+    <li><b>Encoded straight from the renderer</b><span>H.264 High, BT.709, 60–150 Mbit/s — no streaming re-compression</span></li>
+  </ul>
+</section>
+
+<!-- ═══════════════ SETUP ═══════════════ -->
+<section class="setup" id="setup">
+  <header class="sec-head reveal">
+    <p class="sec-idx"><span>05</span>Set up</p>
+    <h2>On your desktop in a minute.</h2>
+  </header>
+  <div class="setup-grid">
+    <article class="step reveal"><h3>Wallpaper Engine</h3><ol><li>Download the file for your screen — 16:9 or ultrawide.</li><li><b>Wallpaper Editor → Create Wallpaper</b>, drop the MP4 in.</li><li>Publish locally, apply. It loops seamlessly on its own.</li></ol></article>
+    <article class="step reveal"><h3>Lively Wallpaper <small>free</small></h3><ol><li>Install Lively from the Microsoft Store.</li><li>Drag the MP4 into Lively's library.</li><li>Pick it, choose your monitor, done.</li></ol></article>
+    <article class="step reveal"><h3>Which file?</h3><ol><li><b>16:9</b> (1080p, 1440p, 4K): the 4K file — it scales down cleanly.</li><li><b>21:9</b> (2560×1080, 3440×1440, 5120×2160): the ultrawide file.</li><li>Files are H.264 — hardware-decoded on any recent GPU at near-zero load.</li></ol></article>
+  </div>
+  <div class="faq reveal">
+    <details><summary>Are the loops really seamless?</summary><p>Yes. The shaders are written so every moving element is periodic over the loop length (16 or 20 seconds), and each file is checked: 1,200 frames, zero decode errors, and the loop point compared against an ordinary frame step.</p></details>
+    <details><summary>Why are downloads hosted on GitHub?</summary><p>The full-quality renders are 70–370 MB each. GitHub Releases serves them at full bitrate with no re-encoding. The previews on this site are separate AV1 / H.264 encodes made for the browser.</p></details>
+    <details><summary>Is this official?</summary><p>No. This is an unofficial fan project, not affiliated with, endorsed by or sponsored by Dell Technologies or Alienware. The source wallpapers, the Alienware name and the alien-head logo belong to Dell Inc. The animated versions are shared for personal desktop use only.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand"><img src="assets/img/head-96.webp" alt="" width="18" height="23"><span>ALIENWARE<b>REMIX</b></span></div>
+    <p class="foot-legal">Unofficial fan project. Not affiliated with, endorsed by or sponsored by Dell Technologies or Alienware. Alienware, the Alienware logo and the alien-head design are trademarks of Dell Inc.; the source wallpapers and monitor renders are © Dell Inc. and are used here for non-commercial fan purposes. Animated versions are for personal desktop use.</p>
+    <nav class="foot-links" aria-label="Links"><a href="{{REPO}}" rel="noopener">GitHub repository</a><a href="{{REL_V2}}" rel="noopener">Release v2.0</a><a href="{{REL_V1}}" rel="noopener">Release v1.0</a></nav>
+  </div>
+</footer>
+
+<!-- ═══════════════ THEATRE ═══════════════ -->
+<dialog class="theater" id="theater" aria-label="Wallpaper player">
+  <div class="th-ambi" aria-hidden="true"><canvas width="32" height="18"></canvas></div>
+  <div class="th-wrap">
+    <div class="th-top">
+      <div class="th-title"><span class="th-tag"></span><h2></h2></div>
+      <div class="th-nav">
+        <button class="icon-btn th-prev" aria-label="Previous (←)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="icon-btn th-next" aria-label="Next (→)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="icon-btn th-close" aria-label="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="th-body">
+      <div class="th-stage">
+        <div class="th-frame">
+          <video class="th-v" muted loop playsinline preload="auto"></video>
+          <div class="monitor th-mon" hidden></div>
+          <div class="th-spin" aria-hidden="true"></div>
+        </div>
+        <div class="th-ctl">
+          <button class="icon-btn th-play" aria-label="Play / pause (space)"><svg viewBox="0 0 24 24" class="i-pause"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5l11 7-11 7z"/></svg></button>
+          <div class="th-time"><i></i></div>
+          <div class="seg seg-sm th-aspect" role="radiogroup" aria-label="Aspect"><button class="seg-b" data-a="wide">16:9</button><button class="seg-b" data-a="uw">21:9</button></div>
+          <div class="seg seg-sm th-view" role="radiogroup" aria-label="View"><button class="seg-b" data-v="full">Full frame</button><button class="seg-b" data-v="mon">On monitor</button></div>
+          <div class="seg seg-sm th-q" role="radiogroup" aria-label="Quality"><button class="seg-b" data-q="web" title="AV1 / H.264 preview made for the browser">Preview</button><button class="seg-b" data-q="orig" title="Stream the full-bitrate render from GitHub (large)">Original</button></div>
+          <button class="icon-btn th-fs" aria-label="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      <aside class="th-side">
+        <p class="th-blurb"></p>
+        <h3 class="th-h">What moves</h3>
+        <ul class="th-moves"></ul>
+        <h3 class="th-h">Download — full quality</h3>
+        <div class="th-dl"></div>
+        <dl class="th-spec"></dl>
+        <button class="btn btn-ghost btn-sm th-copy">Copy link</button>
+      </aside>
+    </div>
+  </div>
+</dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script id="wp-data" type="application/json">{{DATA}}</script>
+<script src="assets/app.js?v={{VER}}" defer></script>
+</body>
+</html>

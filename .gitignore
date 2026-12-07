@@ -2,3 +2,8 @@
 *.mkv
 Thumbs.db
 desktop.ini
+site/
+.media-cache/
+.claude/
+.wrangler/
+__pycache__/
