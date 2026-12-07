@@ -23,6 +23,7 @@ FFB = _ffbin()
 FF, FP = os.path.join(FFB, 'ffmpeg.exe'), os.path.join(FFB, 'ffprobe.exe')
 SLUG = 'akilluminati47/alienware-remix-wallpapers'
 REPO_URL = f'https://github.com/{SLUG}'
+SITE_URL = 'https://alienware-remix.pages.dev/'
 LIMIT = 24 * 2**20
 
 # ───────────────────────────── catalogue ─────────────────────────────
@@ -86,6 +87,10 @@ CATALOG = [
 TAGS = {C: 'v2.0', O: 'v1.0'}
 POSTER_AT = {'Hex AlienFX Deep Blue': 0.5, 'Hex AlienFX Aurora Blue': 0.5, 'Hex AlienFX': 0.5}
 HERO = ['Nebula Head', 'Red HUD', 'Dunes Hover', 'Circuit Mandala', 'Chrome Eclipse', 'Monolith', 'Blue Mech']
+# og.gif reel (Discord / social embeds): (title, start s). Picked for colour range and low GIF cost: busy noise fields
+# (Circuit Mandala, the portals) double the file size.
+OG_SEQ = [('Nebula Head', 3.0), ('Red HUD', 2.0), ('Dunes Hover', 4.0), ('Hex AlienFX', 4.0), ('Chrome Eclipse', 5.0)]
+OG = dict(w=800, h=420, fps=10, body=8, xf=3, hold=8, bayer=4, ver=1)
 
 # monitors: screen edges in the 2000x1514 renders (px); curved screens bow top/bottom (quadratic in x)
 MONITORS = [
@@ -201,6 +206,102 @@ def build_static_images(media, shots):
     return d
 
 
+def build_og_gif(walls):
+    """og.gif for Discord / social embeds: an 800x420 crossfading reel of OG_SEQ under the site lockup (~1.4 MB).
+    Built from the cached 1920 px H.264 encodes; a temporal hold keeps near-static pixels byte-identical so the GIF stays small."""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+    W, H, FPS, BODY, XF = (OG[k] for k in ('w', 'h', 'fps', 'body', 'xf'))
+    seq = [(t, at, os.path.join(CACHE, slugify(t), 'wide', 'h264.mp4')) for t, at in OG_SEQ]
+    seq = [s for s in seq if os.path.exists(s[2]) and any(w['title'] == s[0] for w in walls)]
+    out = os.path.join(CACHE, 'og', 'og.gif'); st = out + '.stamp'
+    key = json.dumps([OG, len(walls)] + [(t, at, os.path.getsize(p), int(os.path.getmtime(p))) for t, at, p in seq])
+    if os.path.exists(out) and os.path.exists(st) and open(st).read() == key: return out, [t for t, _, _ in seq]
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    n = BODY + 2 * XF
+
+    def clip(p, at):
+        raw = subprocess.run([FF, '-v', 'error', '-ss', str(at), '-i', p, '-frames:v', str(n), '-vf',
+                              f'fps={FPS},scale={W}:-2:flags=lanczos,crop={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                             capture_output=True, check=True).stdout
+        c = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3).astype(np.float32)
+        assert len(c) == n, (p, len(c)); return c
+
+    fd = os.path.join(WEB, 'assets', 'fonts')
+    def font(name, size, wght):
+        f = ImageFont.truetype(os.path.join(fd, name), size)
+        try: f.set_variation_by_axes([wght])
+        except Exception: pass
+        return f
+    sans, mono_f = 'space-grotesk-latin-wght-normal.woff2', 'jetbrains-mono-latin-wght-normal.woff2'
+    bold, light, mono = font(sans, 30, 700), font(sans, 30, 400), font(mono_f, 12, 500)
+    # base layer: bottom shade + ALIENWARE REMIX lockup (tracked, like the site nav) + facts line
+    y = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+    a = np.broadcast_to(np.clip((y - 0.55) / 0.45, 0, 1) ** 1.6 * 0.78, (H, W))
+    im = Image.fromarray(np.dstack([np.full((H, W), c, np.float32) for c in (5, 6, 11)] + [a * 255]).astype(np.uint8), 'RGBA')
+    d = ImageDraw.Draw(im); x = 28
+    for word, f, col in (('ALIENWARE', bold, (240, 243, 250, 255)), ('REMIX', light, (63, 224, 255, 255))):
+        for ch in word: d.text((x, H - 74), ch, font=f, fill=col); x += d.textlength(ch, font=f) + 6.5
+        x += 9
+    d.text((30, H - 32), f'{len(walls)} ANIMATED WALLPAPERS  ·  4K + ULTRAWIDE  ·  60 FPS', font=mono, fill=(170, 178, 197, 255))
+    base = np.asarray(im, np.float32); ba, bc = base[..., 3:] / 255, base[..., :3]
+
+    def label(t):   # wallpaper name, bottom right: a coverage mask, tinted cyan in frame()
+        m = Image.new('L', (W, H), 0); dl = ImageDraw.Draw(m); s = t.upper()
+        dl.text((W - 28 - dl.textlength(s, font=mono), H - 32), s, font=mono, fill=255)
+        return np.asarray(m, np.float32)[..., None] / 255
+    cyan = np.array([63, 224, 255], np.float32)
+    def frame(rgb, labs):
+        f = rgb * (1 - ba) + bc * ba
+        for m, k in labs:
+            if k > 0: f = f * (1 - m * k) + cyan * (m * k)
+        return f
+
+    clips, labels = [clip(p, at) for _, at, p in seq], [label(t) for t, _, _ in seq]
+    frames = []
+    for i, c in enumerate(clips):   # body, then a smoothstep crossfade into the next clip; the last fades into the first
+        j = (i + 1) % len(clips)
+        frames += [frame(x, [(labels[i], 1)]) for x in c[XF:XF + BODY]]
+        for k in range(XF):
+            w = (k + 1) / (XF + 1); w = w * w * (3 - 2 * w)   # the old name fades out, then the new one fades in
+            frames.append(frame(c[XF + BODY + k] * (1 - w) + clips[j][k] * w, [(labels[i], 1 - 2 * w), (labels[j], 2 * w - 1)]))
+    for i in range(1, len(frames)):
+        held = np.abs(frames[i] - frames[i - 1]).max(-1, keepdims=True) < OG['hold']
+        frames[i] = np.where(held, frames[i - 1], frames[i])
+    raw = b''.join(np.clip(f + 0.5, 0, 255).astype(np.uint8).tobytes() for f in frames)
+    subprocess.run([FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-framerate', str(FPS), '-i', '-',
+                    '-filter_complex', f'split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];'
+                    f'[b][p]paletteuse=dither=bayer:bayer_scale={OG["bayer"]}:diff_mode=rectangle', '-loop', '0', out],
+                   input=raw, check=True, creationflags=getattr(subprocess, 'IDLE_PRIORITY_CLASS', 0))
+    open(st, 'w').write(key)
+    return out, [t for t, _, _ in seq]
+
+
+def discord_embed(walls, gif, alt):
+    """Discord's Component Embed (inline JSON in index.html; the Open Graph tags stay the fallback). Max 3000 bytes."""
+    n_c = sum(w['col'] == C for w in walls)
+    button = lambda label, url: {'type': 2, 'style': 5, 'label': label, 'url': url}
+    lines = [f'- **{len(walls)} wallpapers.** The Classic Collection ({n_c}, v2.0) and the Originals ({len(walls) - n_c}, v1.0).',
+             '- **Seamless loops.** 60 fps, built so the last frame flows into the first.',
+             '- **4K + ultrawide.** Up to 3840×2160 and 4096×1728, at full bitrate.',
+             '- **Preview first.** Play any loop in the browser, full screen or on an Alienware monitor in the showroom.',
+             '- **Free.** For Wallpaper Engine, Lively Wallpaper or any video wallpaper app.']
+    payload = {'component': {'type': 17, 'accent_color': 0x3FE0FF, 'components': [
+        {'type': 10, 'content': f'# [Alienware Remix]({SITE_URL})'},
+        {'type': 10, 'content': 'Animated wallpapers that breathe. Seamless loops remixed from Alienware art, free in 4K and ultrawide.'},
+        {'type': 12, 'items': [{'media': {'url': gif}, 'description': alt.split(': ', 1)[-1]}]},
+        {'type': 10, 'content': "# What's inside"},
+        {'type': 10, 'content': '\n'.join(lines)},
+        {'type': 1, 'components': [button('Browse the wallpapers', SITE_URL), button('Download v2.0', f'{REPO_URL}/releases/tag/v2.0'),
+                                   button('GitHub', REPO_URL), button('guns.lol', 'https://guns.lol/akilluminati47')]},
+        {'type': 10, 'content': 'An unofficial fan project. Not affiliated with Dell Technologies or Alienware.'}]}}
+    text = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    size = len(text.encode('utf-8'))
+    if size > 3000: raise SystemExit(f'build_site: the Discord embed is {size} bytes; the limit is 3000')
+    print(f'Discord embed: {size} bytes')
+    return text
+
+
 def card_html(w, aspect):
     v = w['variants'].get(aspect) or w['variants']['wide']
     has_uw = 'uw' in w['variants']
@@ -289,6 +390,10 @@ def main():
                 if os.path.exists(s): os.link(s, os.path.join(dst, n))
     for f in ('favicon-32.png', 'apple-touch-icon.png', 'icon-512.png'):
         shutil.copy(os.path.join(imgd, f), os.path.join(SITE, f))
+    og_path, og_names = build_og_gif(walls)
+    shutil.copy(og_path, os.path.join(SITE, 'og.gif'))
+    og_img = f'{SITE_URL}og.gif?v=' + hashlib.sha1(open(og_path, 'rb').read()).hexdigest()[:8]
+    og_alt = f'Alienware Remix: {", ".join(og_names[:-1])} and {og_names[-1]} crossfade in a looping reel of animated wallpapers.'
 
     # ── data + html
     def short(w): return {k: w[k] for k in ('slug', 'title', 'col', 'tag', 'tone', 'blurb', 'moves', 'loop', 'variants')}
@@ -306,16 +411,13 @@ def main():
         '{{N_ORIGINALS}}': str(sum(w['col'] == O for w in walls)), '{{GB}}': f'{gb:.1f}', '{{VER}}': ver, '{{REPO}}': REPO_URL,
         '{{REL_V2}}': data['releases']['v2.0'], '{{REL_V1}}': data['releases']['v1.0'],
         '{{HERO_POSTER}}': next((w['variants']['wide']['poster'] for w in walls if w['slug'] == data['hero'][0]), ''),
+        '{{SITE}}': SITE_URL, '{{OG_IMG}}': og_img, '{{OG_ALT}}': html.escape(og_alt),
+        '{{OG_W}}': str(OG['w']), '{{OG_H}}': str(OG['h']),
+        '{{DISCORD_EMBED}}': discord_embed(walls, og_img, og_alt),
     }
     for k, v in rep.items(): tpl = tpl.replace(k, v)
     assert '{{' not in tpl, re.findall(r'\{\{\w+\}\}', tpl)
     open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(tpl)
-    # og image: hero poster cropped to 1200x630
-    import cv2
-    hp = os.path.join(SITE, rep['{{HERO_POSTER}}'].split('?')[0])
-    if os.path.exists(hp):
-        im = cv2.imread(hp); h = int(im.shape[1] * 630 / 1200); y0 = (im.shape[0] - h) // 2
-        cv2.imwrite(os.path.join(SITE, 'og.jpg'), cv2.resize(im[y0:y0 + h], (1200, 630), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 88])
     total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(SITE) for f in fs)
     big = [os.path.join(r, f) for r, _, fs in os.walk(SITE) for f in fs if os.path.getsize(os.path.join(r, f)) > 25 * 2**20]
     print(f'site: {len(walls)} wallpapers, {n_files} files, {total / 2**20:.0f} MiB, over-limit {big}')

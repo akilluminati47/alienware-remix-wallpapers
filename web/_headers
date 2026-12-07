@@ -17,3 +17,6 @@
 
 /assets/img/*
   Cache-Control: public, max-age=604800
+
+/og.gif
+  Cache-Control: public, max-age=86400
