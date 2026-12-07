@@ -362,6 +362,10 @@ const T = { slug: null, a: 'wide', view: 'full', q: 'web', pushed: false, mv: nu
 guard(thV);
 const thGlow = glow($('.th-ambi canvas'));
 const thFrames = new Frames(v => { thGlow(v); if (T.view === 'mon' && T.mv) T.mv.upload(v); thBar.style.setProperty('--p', (v.currentTime / (v.duration || 20)).toFixed(4)); });
+new ResizeObserver(() => {   // the monitor keeps its 2000:1514 frame inside whatever space the stage has
+  const w = thFrame.clientWidth, h = thFrame.clientHeight;
+  if (w && h) thMonEl.style.width = Math.min(w, h * 2000 / 1514) + 'px';
+}).observe(thFrame);
 thV.addEventListener('waiting', () => thFrame.classList.add('loading'));
 thV.addEventListener('loadstart', () => thFrame.classList.add('loading'));
 ['playing', 'canplay'].forEach(ev => thV.addEventListener(ev, () => thFrame.classList.remove('loading')));
