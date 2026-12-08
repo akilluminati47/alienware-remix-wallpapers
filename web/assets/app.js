@@ -15,6 +15,7 @@ const SMALL = () => innerWidth < 900;
 const SAVE = !!(navigator.connection && navigator.connection.saveData);
 const RVFC = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
 const variant = (w, a) => w.variants[a] || w.variants.wide;
+const colName = w => w.col === 'classic' ? 'Classic' : 'Modern';
 const fmtMB = mb => mb >= 1000 ? (mb / 1024).toFixed(2) + ' GB' : Math.round(mb) + ' MB';
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const play = v => { v._want = true; const p = v.play(); return p && p.catch ? p.catch(() => {}) : Promise.resolve(); };
@@ -85,7 +86,7 @@ function onScroll() {
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const navLinks = new Map($$('.nav-links a').map(a => [a.getAttribute('href').slice(1), a]));
 const jumps = new Map($$('[data-jump]').map(a => [a.dataset.jump, a]));
-const secIn = new Map(['classic', 'originals', 'showroom', 'making', 'setup'].map(id => [id, false]));
+const secIn = new Map(['classic', 'modern', 'showroom', 'making', 'setup'].map(id => [id, false]));
 const secIO = new IntersectionObserver(es => {
   es.forEach(e => secIn.set(e.target.id, e.isIntersecting));
   const cur = [...secIn].filter(([, v]) => v).map(([k]) => k).pop() || null;
@@ -172,7 +173,7 @@ const heroSrc = w => { const v = variant(w, heroAspect()); return SMALL() || SAV
 function heroMeta(w) {
   const v = variant(w, heroAspect());
   npTitle.textContent = w.title; npTitle.href = '#w=' + w.slug;
-  npMeta.textContent = `${w.col === 'classic' ? 'Classic' : 'Originals'} ${w.tag} · ${Object.values(w.variants).map(x => x.short).join(' + ')} · ${Math.round(w.loop)} s loop`;
+  npMeta.textContent = `${colName(w)} · ${Object.values(w.variants).map(x => x.short).join(' + ')} · ${Math.round(w.loop)} s loop`;
   npDl.href = v.url; npDl.textContent = 'Download ' + v.short; npDl.title = `${v.label} · ${fmtMB(v.mb)}`;
 }
 function heroLoad(el, w) { if (el.dataset.slug === w.slug && el.getAttribute('src') === heroSrc(w)) return; el.dataset.slug = w.slug; el._adv = false; el.preload = 'auto'; el.src = heroSrc(w); }
@@ -392,7 +393,7 @@ function thSync() { history.replaceState(null, '', `#w=${T.slug}` + (T.a === 'uw
 function thRender(keepTime) {
   const w = W.get(T.slug), v = variant(w, T.a);
   th.style.setProperty('--tone', w.tone);
-  $('.th-tag').textContent = `${w.col === 'classic' ? 'Classic' : 'Originals'} ${w.tag}`;
+  $('.th-tag').textContent = colName(w);
   $('.th-title h2').textContent = w.title;
   $('.th-blurb').textContent = w.blurb;
   $('.th-moves').innerHTML = w.moves.map(m => `<li>${m}</li>`).join('');
@@ -402,7 +403,7 @@ function thRender(keepTime) {
   const frames = Math.round(w.loop * 60).toLocaleString('en-US');
   const prev = T.q === 'orig' && T.view !== 'mon' ? `Original · H.264 ${v.w}×${v.h}` : SMALL() || SAVE ? 'H.264 960 px' : codec === 'av1' ? `AV1 10-bit · ${v.av1_wh ? v.av1_wh.join('×') : '2560 px'}` : 'H.264 · 1920 px';
   $('.th-spec').innerHTML = [
-    ['Collection', `${w.col === 'classic' ? 'Classic Collection' : 'Originals'} · ${w.tag}`],
+    ['Collection', `${colName(w)} Collection`],
     ['Files', Object.values(w.variants).map(x => x.label).join('<br>')],
     ['Loop', `${w.loop.toFixed(1)} s · ${frames} frames · 60 fps`],
     ['Video', 'H.264 High · BT.709 · MP4'],
