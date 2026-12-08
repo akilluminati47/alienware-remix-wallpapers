@@ -29,7 +29,7 @@ LIMIT = 24 * 2**20
 # ───────────────────────────── catalogue ─────────────────────────────
 C, O = 'classic', 'originals'
 CATALOG = [
-    # v3.0 — the complete collection, re-rendered from source: one studio light, one clock (see .aw-remix/HANDOFF-v3.md)
+    # v3.0: the complete collection, re-rendered from source: one studio light, one clock (see .aw-remix/HANDOFF-v3.md)
     # Classic Collection
     dict(title='Nebula Head', col=C, tone='#5b7bff', blurb='A nebula churns inside the chrome dome while a smoky corona turns behind it.',
          moves=['Nebula warps in place inside the dome, specks twinkle', 'Smoky blue corona rotates and breathes',
@@ -42,7 +42,7 @@ CATALOG = [
                 'The head halo flashes as each pulse leaves', 'Bright nodes flare; both lines of lettering untouched']),
     dict(title='Blue Mech', col=C, tone='#2f7dff', blurb='A mech crouched over an energy core that never stops throbbing.',
          moves=['The core throbs on the shared beat and blooms', 'Rays stream outward and slowly turn behind the mech',
-                'Sparks fly out along the rays (never across the head)', 'Armour arcs crackle; the eyes breathe — no star glints']),
+                'Sparks fly out along the rays (never across the head)', 'Armour arcs crackle and the eyes breathe, with no star glints']),
     dict(title='Chrome Eclipse', col=C, tone='#e8ecf4', blurb='A black chrome head eclipsing a white corona.',
          moves=['Corona streamers flicker and sway', 'The whole corona breathes on the shared clock',
                 'The studio key glides over the chrome; the rim brightens on the lit side', 'The eye glass catches the same key; faint stars far out']),
@@ -57,7 +57,7 @@ CATALOG = [
                 'Traced from the logo and redrawn at 4K from its outline, 2x supersampled', 'Halo, haze and dust drift through the dark']),
     dict(title='Brushed Head', col=C, tone='#c9cdd6', blurb='A brushed-metal head on pale paper, catching a sheen along its grain.',
          moves=['An anisotropic sheen follows the studio key along the grain', 'Soft window light drifts across the paper with the same key',
-                'Chrome eyes catch the key — no random glints', 'Paper extended for 21:9 with synthesised grain']),
+                'Chrome eyes catch the key, never a random glint', 'Paper extended for 21:9 with synthesised grain']),
     dict(title='Wordmark Black', col=C, tone='#dfe3ea', blurb='The wordmark on black with a light drifting behind the letters.',
          moves=['A soft light drifts along behind the lettering with the studio key', 'Faint volumetric streaks fan out from it',
                 'Haze and fine dust drift through the beam', 'Lettering redrawn exactly from its outline, never lit']),
@@ -66,9 +66,9 @@ CATALOG = [
                 'A gentle falloff breathes with the light', 'Lettering redrawn exactly from its outline']),
     # Originals
     dict(title='Hex AlienFX Deep Blue', col=O, tone='#1f46ff', blurb='Hex grid and chrome head re-lit in deep AlienFX blues (#0026FF · #00098A · #0000FF).',
-         moves=['Four AlienFX waves ripple through the hex grid per loop', 'The chrome head is lit by the studio key — no orbiting hotspot',
+         moves=['Four AlienFX waves ripple through the hex grid per loop', 'The chrome head is lit by the studio key, with no orbiting hotspot',
                 'Palette taken from real AWCC / GG lighting profiles']),
-    dict(title='Hex AlienFX Aurora Blue', col=O, tone='#3d8bff', blurb='The hex-grid scene in aurora blues only — no pink.',
+    dict(title='Hex AlienFX Aurora Blue', col=O, tone='#3d8bff', blurb='The hex-grid scene in aurora blues only, no pink.',
          moves=['Aurora-blue waves ripple through the hex grid', 'Now in ultrawide too; head outlines redrawn from exact contours, 2x supersampled']),
     dict(title='Hex AlienFX', col=O, tone='#b44dff', blurb='The hex grid in stock AlienFX colours around the chrome head.',
          moves=['Cyan, violet, magenta and blue sweep the hex grid', 'Now in ultrawide too; head outlines redrawn from exact contours, 2x supersampled']),
@@ -78,12 +78,12 @@ CATALOG = [
          moves=['A highlight runs round the disc edge', 'Ultrawide rebuilt at 4096x1728 from the 4K art; the engraving is left exactly as it is']),
     dict(title='Dunes Hover', col=O, tone='#46b3ff', blurb='Aurora ribbons over moonlit dunes, the head hovering above.',
          moves=['Aurora ribbons flow across the sky', 'The head hovers over the dunes, shaded by the studio key', '16:9 now native 4K from the original art']),
-    dict(title='Dunes Ambient', col=O, tone='#3aa0ff', blurb='The dunes and aurora alone — no logo.',
-         moves=['Aurora ribbons flow over the dunes', 'Nothing else — a calm, logo-free loop, now native 4K']),
+    dict(title='Dunes Ambient', col=O, tone='#3aa0ff', blurb='The dunes and aurora alone, with no logo.',
+         moves=['Aurora ribbons flow over the dunes', 'Nothing else: a calm, logo-free loop, now native 4K']),
     dict(title='Dreamscape', col=O, tone='#8a6bff', blurb='Dreamscape Dawn: a drifting starfield over a glowing horizon.',
          moves=['Stars drift and twinkle', 'The head is lit clean of the starfield by the studio key']),
     dict(title='Monolith', col=O, tone='#ffb35c', blurb='A glowing pillar in a night desert; the astronaut’s shadow holds still under its slow light.',
-         moves=['The pillar light breathes', 'The shadow stays anchored to the painted one, drifting only slightly — like a real shadow under a huge light']),
+         moves=['The pillar light breathes', 'The shadow stays anchored to the painted one and drifts only slightly, like a real shadow under a huge light']),
     dict(title='Portal Aurora Borealis', col=O, tone='#3dffb0', blurb='A portal beneath shifting northern lights.',
          moves=['Northern lights drift and fold', 'Reflections shimmer below']),
     dict(title='Portal Iridescent Magic', col=O, tone='#ff6bd5', blurb='An iridescent portal ring of shifting colour.',
@@ -181,8 +181,15 @@ def build_monitors(media):
 def build_static_images(media, shots):
     import numpy as np, cv2
     d = os.path.join(CACHE, 'img'); os.makedirs(d, exist_ok=True)
-    head = cv2.imread(os.path.join(media, 'Logos & Icons', 'alien_head_light.png'), cv2.IMREAD_UNCHANGED)
+    from PIL import Image
+    # the clean 256 px head of alien_head_light.ico (the AW Remix Renderer's icon); the old .png was 113x158
+    ico = Image.open(os.path.join(media, 'Logos & Icons', 'alien_head_light.ico'))
+    ico.size = max(ico.info.get('sizes') or [ico.size])
+    head = cv2.cvtColor(np.array(ico.convert('RGBA')), cv2.COLOR_RGBA2BGRA)
     ys, xs = np.nonzero(head[..., 3] > 8); head = head[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    sq = max(head.shape[:2]); fav = Image.new('RGBA', (sq, sq), (0, 0, 0, 0))
+    fav.paste(Image.fromarray(cv2.cvtColor(head, cv2.COLOR_BGRA2RGBA)), ((sq - head.shape[1]) // 2, (sq - head.shape[0]) // 2))
+    fav.save(os.path.join(d, 'favicon.ico'), sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
     for size, name in ((96, 'head-96.webp'), (256, 'head-256.webp')):
         r = cv2.resize(head, (int(head.shape[1] * size / head.shape[0]), size), interpolation=cv2.INTER_AREA)
         cv2.imwrite(os.path.join(d, name), r, [cv2.IMWRITE_WEBP_QUALITY, 95])
@@ -312,13 +319,13 @@ def discord_embed(walls, gif, alt):
 
 
 def card_html(w, aspect):
-    v = w['variants'].get(aspect) or w['variants']['wide']
+    v = w['variants'].get(aspect) or w['variants'].get('wide') or next(iter(w['variants'].values()))   # partial builds
     has_uw = 'uw' in w['variants']
     dl = ''.join(f'<a class="chip-dl" href="{html.escape(x["url"])}" title="{x["label"]} · {x["mb"]:.0f} MB">{x["short"]}<small>{x["mb"]:.0f} MB</small></a>'
                  for x in w['variants'].values())
     return f'''<article class="card" data-slug="{w['slug']}" data-col="{w['col']}" data-uw="{int(has_uw)}" style="--tone:{w['tone']}">
   <a class="card-media" href="#w={w['slug']}" aria-label="Open {html.escape(w['title'])}" style="background-image:url({v['lqip']})">
-    <img src="{v['poster']}" alt="{html.escape(w['title'])} — animated wallpaper still" loading="lazy" decoding="async" width="1600" height="{round(1600 * v['h'] / v['w'])}">
+    <img src="{v['poster']}" alt="{html.escape(w['title'])}, animated wallpaper still" loading="lazy" decoding="async" width="1600" height="{round(1600 * v['h'] / v['w'])}">
     <video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
     <span class="card-badges"><span>{v['short']}</span><span>60 fps</span><span>{w['loop']:.0f} s loop</span></span>
     <span class="card-play" aria-hidden="true"></span>
@@ -397,7 +404,7 @@ def main():
             for n in ('poster.webp', 'hover.mp4', 'av1.mp4', 'h264.mp4'):
                 s = os.path.join(CACHE, w['slug'], kind, n)
                 if os.path.exists(s): os.link(s, os.path.join(dst, n))
-    for f in ('favicon-32.png', 'apple-touch-icon.png', 'icon-512.png'):
+    for f in ('favicon.ico', 'favicon-32.png', 'apple-touch-icon.png', 'icon-512.png'):
         shutil.copy(os.path.join(imgd, f), os.path.join(SITE, f))
     og_path, og_names = build_og_gif(walls)
     shutil.copy(og_path, os.path.join(SITE, 'og.gif'))

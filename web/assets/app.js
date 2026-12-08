@@ -1,4 +1,4 @@
-/* Alienware Remix — fan site runtime. No dependencies. */
+/* Alienware Remix fan site runtime. No dependencies. */
 (() => {
 'use strict';
 document.documentElement.classList.add('js');

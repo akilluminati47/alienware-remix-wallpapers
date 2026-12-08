@@ -99,22 +99,22 @@ def main():
 |---|---|---|---|
 """ + '\n'.join(rows))
 
-    readme = f"""# Alienware Remix — animated wallpapers
+    readme = f"""# Alienware Remix: animated wallpapers
 
 Seamless looping, 60 fps animated versions of Alienware wallpapers, rendered from the original art with
 custom WebGL shaders. Every animated element is periodic over the loop, so the last frame flows straight
-back into the first — set them to loop in Wallpaper Engine, Lively Wallpaper or any player.
+back into the first. Set them to loop in Wallpaper Engine, Lively Wallpaper or any player.
 
-**▶ Watch them all in the browser: [{SITE.split('//')[1]}]({SITE})** — live previews, a monitor showroom and every download.
+**▶ Watch them all in the browser: [{SITE.split('//')[1]}]({SITE})**: live previews, a monitor showroom and every download.
 
 > **Unofficial fan remix.** Not affiliated with, endorsed by or sponsored by Dell Technologies or Alienware.
 > The source wallpapers and the Alienware name and alien-head logo belong to Dell Inc.; these animated
 > versions are shared for personal desktop use.
 
-**Download:** every file is on the [{TAG} release](https://github.com/{SLUG}/releases/tag/{TAG}) — full quality,
+**Download:** every file is on the [{TAG} release](https://github.com/{SLUG}/releases/tag/{TAG}) in full quality,
 straight from the renderer (H.264, up to 150 Mbit/s), not re-compressed like a streaming upload.
 
-## {TAG} — the complete collection, re-lit
+## {TAG}: the complete collection, re-lit
 
 v3 re-renders the whole set from the original art, in native 4K and ultrawide, with one studio light and one
 clock: a single softbox glides over every head on the same 20-second loop, and every glow breathes on the same
@@ -133,17 +133,17 @@ beat. White Head now dozes off and wakes up, and the modern head joins the colle
   a ray-marched 3D relief of the head, so it foreshortens like a real object; awake, it is the exact flat logo.
 - The Hex, Negative Space, White Head and Modern Head edges are redrawn from exact outlines and rendered 2×
   supersampled, so they stay clean at 4K.
-- Classic Collection: each wallpaper was measured before it was animated — ring centres refined to sub-pixel,
-  the circuit traced into a line network, heads and the mech segmented — so the light moves on the art's own
+- Classic Collection: each wallpaper was measured before it was animated (ring centres refined to sub-pixel,
+  the circuit traced into a line network, heads and the mech segmented), so the light moves on the art's own
   lines. Wordmarks are traced, removed from the plate and redrawn from their outline; no effect touches them.
 - Ultrawides extend the art (mirrored symmetry, rays continued, paper grain synthesised) instead of cropping it.
-- H.264 High profile, BT.709, yuv420p — plays everywhere, hardware-decoded on any recent GPU.
+- H.264 High profile, BT.709, yuv420p. Plays everywhere, hardware-decoded on any recent GPU.
 - The website lives in `web/` and is built by `tools/build_site.py` (AV1 + H.264 previews under Cloudflare Pages' file limit).
 
 ## Earlier releases
 
-- [v2.0 — Classic Collection](https://github.com/{SLUG}/releases/tag/v2.0) and
-  [v1.0 — Originals](https://github.com/{SLUG}/releases/tag/v1.0): the first renders, kept for reference.
+- [v2.0 Classic Collection](https://github.com/{SLUG}/releases/tag/v2.0) and
+  [v1.0 Originals](https://github.com/{SLUG}/releases/tag/v1.0): the first renders, kept for reference.
   v3.0 replaces both.
 """
     with open(os.path.join(ROOT, 'README.md'), 'w', encoding='utf-8', newline='\n') as fh: fh.write(readme)
