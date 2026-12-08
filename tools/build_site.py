@@ -13,7 +13,7 @@ import argparse, base64, hashlib, html, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WEB, SITE, CACHE = (os.path.join(ROOT, d) for d in ('web', 'site', '.media-cache'))
+WEB, SITE, CACHE = (os.path.join(ROOT, d) for d in ('web', 'site', '.media-cache-v3'))
 def _ffbin():   # FFMPEG_BIN, else the WinGet Gyan build, else ffmpeg on PATH
     import glob, shutil
     if os.environ.get('FFMPEG_BIN'): return os.environ['FFMPEG_BIN']
@@ -29,62 +29,68 @@ LIMIT = 24 * 2**20
 # ───────────────────────────── catalogue ─────────────────────────────
 C, O = 'classic', 'originals'
 CATALOG = [
-    # Classic Collection — v2.0
+    # v3.0 — the complete collection, re-rendered from source: one studio light, one clock (see .aw-remix/HANDOFF-v3.md)
+    # Classic Collection
     dict(title='Nebula Head', col=C, tone='#5b7bff', blurb='A nebula churns inside the chrome dome while a smoky corona turns behind it.',
-         moves=['Nebula warps in place inside the dome, specks twinkle', 'Smoky blue corona rotates and flickers',
-                'A light band climbs and falls along the chrome rim', 'Violet eyes pulse with a gliding glint']),
+         moves=['Nebula warps in place inside the dome, specks twinkle', 'Smoky blue corona rotates and breathes',
+                'The studio key glides over the chrome rim on the shared clock', 'Violet eyes breathe with the set; the glass catches the same key']),
     dict(title='Red HUD', col=C, tone='#ff2a2a', blurb='The heads-up display wakes up: radar, chasers, level meters and energy packets.',
          moves=['Radar beam sweeps the main dial twice per loop', 'Dashes chase round the measured rings; tick bars run like a level meter',
-                'Energy packets race along the thick arc and down the dot line', 'The red dot pings; an orange glow ripples down the pendant chains']),
+                'Energy packets race along the thick arc and down the dot line', 'The red dot pings on the shared beat; an orange glow ripples down the pendant chains']),
     dict(title='Circuit Mandala', col=C, tone='#3fb4ff', blurb='Energy leaves the head and runs out along every branch of the circuit.',
          moves=['Pulses follow the traced line network outward from the head', 'White-hot fronts with fading blue wakes, two trains at different speeds',
                 'The head halo flashes as each pulse leaves', 'Bright nodes flare; both lines of lettering untouched']),
     dict(title='Blue Mech', col=C, tone='#2f7dff', blurb='A mech crouched over an energy core that never stops throbbing.',
-         moves=['The core throbs and blooms', 'Rays stream outward and slowly turn behind the mech',
-                'Sparks fly out along the rays (never across the head)', 'Armour arcs crackle, the eyes flare']),
-    dict(title='Chrome Eclipse', col=C, tone='#e8ecf4', blurb='A black chrome head eclipsing a white corona, with a diamond ring running round it.',
-         moves=['Corona streamers flicker and sway', 'A diamond-ring glint circles the rim once per loop',
-                'The whole corona breathes', 'Glints catch in the chrome eyes; faint stars far out']),
-    dict(title='Chrome Glow', col=C, tone='#36c8ff', blurb='Studio light sweeps a chrome head with cyan eyes and a breathing rim glow.',
-         moves=['A strip light reflected in the dome sweeps across and back', 'The cyan rim glow breathes with arcs running round it',
-                'Eyes pulse with a glint gliding over the glass', 'Fine cyan dust far out in the dark']),
-    dict(title='White Head', col=C, tone='#f4f6fb', blurb='The flat white head on black, backlit by a halo that breathes.',
-         moves=['A halo breathes with a brighter arc orbiting once per loop', 'Haze and dust drift through the dark, never over the head',
-                'A reflection glides across the black glass eyes', 'Head redrawn from a traced outline, 2x supersampled']),
+         moves=['The core throbs on the shared beat and blooms', 'Rays stream outward and slowly turn behind the mech',
+                'Sparks fly out along the rays (never across the head)', 'Armour arcs crackle; the eyes breathe — no star glints']),
+    dict(title='Chrome Eclipse', col=C, tone='#e8ecf4', blurb='A black chrome head eclipsing a white corona.',
+         moves=['Corona streamers flicker and sway', 'The whole corona breathes on the shared clock',
+                'The studio key glides over the chrome; the rim brightens on the lit side', 'The eye glass catches the same key; faint stars far out']),
+    dict(title='Chrome Glow', col=C, tone='#36c8ff', blurb='One studio light glides over a chrome head with cyan eyes and a breathing rim glow.',
+         moves=['A softbox reflection glides across the dome and back, on surface normals from a neural depth model',
+                'The cyan rim glow breathes, brighter on the side the light is on', 'The eye glass catches the same key', 'Fine cyan dust far out in the dark']),
+    dict(title='White Head', col=C, tone='#f4f6fb', blurb='The flat white head on black. It dozes off, then wakes.',
+         moves=['Awake it is the exact flat logo, a halo breathing behind it', 'It nods, closes its eyes and dims, then lifts and opens them',
+                'The tilt is a ray-marched 3D relief of the head, lit by the studio key', 'Haze and dust drift through the dark, never over the head']),
+    dict(title='Modern Head', col=C, tone='#e9f1ff', blurb='The modern alien head, waking up from the dark. New in v3.',
+         moves=['Wakes from near-black: lifts from face-down, brightens and opens its eyes', "Timed after Alienware's own 1.7-second wake animation",
+                'Traced from the logo and redrawn at 4K from its outline, 2x supersampled', 'Halo, haze and dust drift through the dark']),
     dict(title='Brushed Head', col=C, tone='#c9cdd6', blurb='A brushed-metal head on pale paper, catching a sheen along its grain.',
-         moves=['An anisotropic sheen sweeps the metal, broken up by the grain', 'Soft window light drifts across the paper',
-                'Chrome eyes catch glints', 'Paper extended for 21:9 with synthesised grain']),
+         moves=['An anisotropic sheen follows the studio key along the grain', 'Soft window light drifts across the paper with the same key',
+                'Chrome eyes catch the key — no random glints', 'Paper extended for 21:9 with synthesised grain']),
     dict(title='Wordmark Black', col=C, tone='#dfe3ea', blurb='The wordmark on black with a light drifting behind the letters.',
-         moves=['A soft light drifts along behind the lettering', 'Faint volumetric streaks fan out from it',
+         moves=['A soft light drifts along behind the lettering with the studio key', 'Faint volumetric streaks fan out from it',
                 'Haze and fine dust drift through the beam', 'Lettering redrawn exactly from its outline, never lit']),
     dict(title='Wordmark White', col=C, tone='#f3f3f1', blurb='The wordmark on paper with window light drifting across.',
          moves=['Window light with soft mullions drifts across the paper', 'Dust floats through the lit pane',
                 'A gentle falloff breathes with the light', 'Lettering redrawn exactly from its outline']),
-    # Originals — v1.0
+    # Originals
     dict(title='Hex AlienFX Deep Blue', col=O, tone='#1f46ff', blurb='Hex grid and chrome head re-lit in deep AlienFX blues (#0026FF · #00098A · #0000FF).',
-         moves=['Light ripples through the hex grid', 'The chrome head catches moving reflections', 'Palette taken from real AWCC / GG lighting profiles']),
+         moves=['Four AlienFX waves ripple through the hex grid per loop', 'The chrome head is lit by the studio key — no orbiting hotspot',
+                'Palette taken from real AWCC / GG lighting profiles']),
     dict(title='Hex AlienFX Aurora Blue', col=O, tone='#3d8bff', blurb='The hex-grid scene in aurora blues only — no pink.',
-         moves=['Aurora-blue light ripples through the hex grid', 'Head outlines redrawn from exact contours, 2x supersampled']),
+         moves=['Aurora-blue waves ripple through the hex grid', 'Now in ultrawide too; head outlines redrawn from exact contours, 2x supersampled']),
     dict(title='Hex AlienFX', col=O, tone='#b44dff', blurb='The hex grid in stock AlienFX colours around the chrome head.',
-         moves=['Cyan, violet, magenta and blue sweep the hex grid', 'Head outlines redrawn from exact contours, 2x supersampled']),
+         moves=['Cyan, violet, magenta and blue sweep the hex grid', 'Now in ultrawide too; head outlines redrawn from exact contours, 2x supersampled']),
     dict(title='Negative Space', col=O, tone='#4de0c4', blurb='A black head over a pulsing aurora band.',
-         moves=['The aurora band pulses and flows', 'The head is drawn from sub-pixel contours, 2x supersampled']),
+         moves=['The aurora band pulses and flows', 'The backlight follows the studio key; the head is drawn from sub-pixel contours, 2x supersampled']),
     dict(title='Silver Minimal', col=O, tone='#d7dbe2', blurb='Light runs along the edge of a brushed-silver disc.',
-         moves=['A highlight runs round the disc edge', 'The engraving is left exactly as it is']),
+         moves=['A highlight runs round the disc edge', 'Ultrawide rebuilt at 4096x1728 from the 4K art; the engraving is left exactly as it is']),
     dict(title='Dunes Hover', col=O, tone='#46b3ff', blurb='Aurora ribbons over moonlit dunes, the head hovering above.',
-         moves=['Aurora ribbons flow across the sky', 'The head hovers gently over the dunes']),
+         moves=['Aurora ribbons flow across the sky', 'The head hovers over the dunes, shaded by the studio key', '16:9 now native 4K from the original art']),
     dict(title='Dunes Ambient', col=O, tone='#3aa0ff', blurb='The dunes and aurora alone — no logo.',
-         moves=['Aurora ribbons flow over the dunes', 'Nothing else — a calm, logo-free loop']),
+         moves=['Aurora ribbons flow over the dunes', 'Nothing else — a calm, logo-free loop, now native 4K']),
     dict(title='Dreamscape', col=O, tone='#8a6bff', blurb='Dreamscape Dawn: a drifting starfield over a glowing horizon.',
-         moves=['Stars drift and twinkle', 'The head is lit clean of the starfield']),
-    dict(title='Monolith', col=O, tone='#ffb35c', blurb='A glowing pillar in a night desert; the astronaut’s shadow sways with its light.',
-         moves=['The pillar light breathes', 'The painted shadow moves with the light (depth-fitted ground plane)']),
+         moves=['Stars drift and twinkle', 'The head is lit clean of the starfield by the studio key']),
+    dict(title='Monolith', col=O, tone='#ffb35c', blurb='A glowing pillar in a night desert; the astronaut’s shadow holds still under its slow light.',
+         moves=['The pillar light breathes', 'The shadow stays anchored to the painted one, drifting only slightly — like a real shadow under a huge light']),
     dict(title='Portal Aurora Borealis', col=O, tone='#3dffb0', blurb='A portal beneath shifting northern lights.',
          moves=['Northern lights drift and fold', 'Reflections shimmer below']),
     dict(title='Portal Iridescent Magic', col=O, tone='#ff6bd5', blurb='An iridescent portal ring of shifting colour.',
          moves=['Iridescent colour flows round the ring', 'Light shimmers through the scene']),
 ]
-TAGS = {C: 'v2.0', O: 'v1.0'}
+REL = 'v3.0'   # one release for the whole collection
+TAGS = {C: REL, O: REL}
 POSTER_AT = {'Hex AlienFX Deep Blue': 0.5, 'Hex AlienFX Aurora Blue': 0.5, 'Hex AlienFX': 0.5}
 HERO = ['Nebula Head', 'Red HUD', 'Dunes Hover', 'Circuit Mandala', 'Chrome Eclipse', 'Monolith', 'Blue Mech']
 # og.gif reel (Discord / social embeds): (title, start s). Picked for colour range and low GIF cost: busy noise fields
@@ -190,6 +196,7 @@ def build_static_images(media, shots):
         cv2.imwrite(os.path.join(d, name), canvas)
     # making-of figures from the renderer's analysis output
     for src, name, w, g in (('classic/redhud_geom.png', 'mo-geometry.webp', 1600, 1), ('classic/circuit_lines.png', 'mo-circuit.webp', 1600, 1),
+                            ('v3/mo_normals.png', 'mo-normals.webp', 1600, 1), ('v3/mo_wake.png', 'mo-wake.webp', 2190, 1),
                             ('classic/mech_sam.png', 'mo-segment.webp', 960, 1), ('classic_redhud_diff.png', 'mo-motion.webp', 960, 0.72),
                             ('classic/wordblack_compare.png', 'mo-sdf.webp', 1400, 1)):
         p = os.path.join(shots, src)
@@ -214,6 +221,8 @@ def build_og_gif(walls):
     W, H, FPS, BODY, XF = (OG[k] for k in ('w', 'h', 'fps', 'body', 'xf'))
     seq = [(t, at, os.path.join(CACHE, slugify(t), 'wide', 'h264.mp4')) for t, at in OG_SEQ]
     seq = [s for s in seq if os.path.exists(s[2]) and any(w['title'] == s[0] for w in walls)]
+    if not seq:   # partial build (renders still coming in): reel whatever is encoded
+        seq = [(w['title'], 4.0, p) for w in walls[:5] for p in [os.path.join(CACHE, w['slug'], 'wide', 'h264.mp4')] if os.path.exists(p)]
     out = os.path.join(CACHE, 'og', 'og.gif'); st = out + '.stamp'
     key = json.dumps([OG, len(walls)] + [(t, at, os.path.getsize(p), int(os.path.getmtime(p))) for t, at, p in seq])
     if os.path.exists(out) and os.path.exists(st) and open(st).read() == key: return out, [t for t, _, _ in seq]
@@ -281,7 +290,7 @@ def discord_embed(walls, gif, alt):
     """Discord's Component Embed (inline JSON in index.html; the Open Graph tags stay the fallback). Max 3000 bytes."""
     n_c = sum(w['col'] == C for w in walls)
     button = lambda label, url: {'type': 2, 'style': 5, 'label': label, 'url': url}
-    lines = [f'- **{len(walls)} wallpapers.** The Classic Collection ({n_c}, v2.0) and the Originals ({len(walls) - n_c}, v1.0).',
+    lines = [f'- **{len(walls)} wallpapers, v3.0.** The Classic Collection ({n_c}) and the Originals ({len(walls) - n_c}), re-lit with one light and one clock.',
              '- **Seamless loops.** 60 fps, built so the last frame flows into the first.',
              '- **4K + ultrawide.** Up to 3840×2160 and 4096×1728, at full bitrate.',
              '- **Preview first.** Play any loop in the browser, full screen or on an Alienware monitor in the showroom.',
@@ -292,7 +301,7 @@ def discord_embed(walls, gif, alt):
         {'type': 12, 'items': [{'media': {'url': gif}, 'description': alt.split(': ', 1)[-1]}]},
         {'type': 10, 'content': "# What's inside"},
         {'type': 10, 'content': '\n'.join(lines)},
-        {'type': 1, 'components': [button('Browse the wallpapers', SITE_URL), button('Download v2.0', f'{REPO_URL}/releases/tag/v2.0'),
+        {'type': 1, 'components': [button('Browse the wallpapers', SITE_URL), button(f'Download {REL}', f'{REPO_URL}/releases/tag/{REL}'),
                                    button('GitHub', REPO_URL), button('guns.lol', 'https://guns.lol/akilluminati47')]},
         {'type': 10, 'content': 'An unofficial fan project. Not affiliated with Dell Technologies or Alienware.'}]}}
     text = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
@@ -324,7 +333,7 @@ def card_html(w, aspect):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--videos', default=os.path.join(os.path.expanduser('~'), 'Pictures', 'Alienware Remix'))
+    ap.add_argument('--videos', default=os.path.join(os.path.expanduser('~'), 'Pictures', 'Alienware Remix v3'))
     ap.add_argument('--media', default=os.path.join(os.path.expanduser('~'), 'Pictures', 'Alienware Media'))
     ap.add_argument('--shots', default=os.environ.get('AW_REMIX_SHOTS', os.path.join(ROOT, '..', '.aw-remix', 'shots')))
     ap.add_argument('--jobs', type=int, default=3)
@@ -397,10 +406,13 @@ def main():
 
     # ── data + html
     def short(w): return {k: w[k] for k in ('slug', 'title', 'col', 'tag', 'tone', 'blurb', 'moves', 'loop', 'variants')}
-    data = dict(walls=[short(w) for w in walls], monitors=monitors, hero=[slugify(t) for t in HERO if any(w['title'] == t for w in walls)],
+    hero = [slugify(t) for t in HERO if any(w['title'] == t for w in walls)] or [w['slug'] for w in walls[:5]]   # partial build: any
+    data = dict(walls=[short(w) for w in walls], monitors=monitors, hero=hero,
                 repo=REPO_URL, releases={t: f'{REPO_URL}/releases/tag/{t}' for t in TAGS.values()})
     n_files = sum(len(w['variants']) for w in walls)
     gb = sum(v['mb'] for w in walls for v in w['variants'].values()) / 1024
+    mbs = [v['mb'] for w in walls for v in w['variants'].values()]
+    mb_range = f'{int(min(mbs) // 10 * 10)}–{int(-(-max(mbs) // 10) * 10)} MB'
     tpl = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
     ver = hashlib.sha1((open(os.path.join(WEB, 'assets', 'app.css'), 'rb').read() + open(os.path.join(WEB, 'assets', 'app.js'), 'rb').read())).hexdigest()[:10]
     rep = {
@@ -409,7 +421,7 @@ def main():
         '{{CARDS_ORIGINALS}}': '\n'.join(card_html(w, 'wide') for w in walls if w['col'] == O),
         '{{N_WALLS}}': str(len(walls)), '{{N_FILES}}': str(n_files), '{{N_CLASSIC}}': str(sum(w['col'] == C for w in walls)),
         '{{N_ORIGINALS}}': str(sum(w['col'] == O for w in walls)), '{{GB}}': f'{gb:.1f}', '{{VER}}': ver, '{{REPO}}': REPO_URL,
-        '{{REL_V2}}': data['releases']['v2.0'], '{{REL_V1}}': data['releases']['v1.0'],
+        '{{REL}}': data['releases'][REL], '{{REL_TAG}}': REL, '{{MB_RANGE}}': mb_range,
         '{{HERO_POSTER}}': next((w['variants']['wide']['poster'] for w in walls if w['slug'] == data['hero'][0]), ''),
         '{{SITE}}': SITE_URL, '{{OG_IMG}}': og_img, '{{OG_ALT}}': html.escape(og_alt),
         '{{OG_W}}': str(OG['w']), '{{OG_H}}': str(OG['h']),

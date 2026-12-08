@@ -4,6 +4,7 @@ Thumbs.db
 desktop.ini
 site/
 .media-cache/
+.media-cache-v3/
 .claude/
 .wrangler/
 __pycache__/
