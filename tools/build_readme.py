@@ -42,7 +42,7 @@ COLLECTIONS = [
         ('Hex AlienFX', 'Hex grid + chrome head, stock AlienFX colours'),
         ('Negative Space', 'Black head over a pulsing aurora band'),
         ('Silver Minimal', 'Brushed silver, light running along the disc edge; lettering left exactly as engraved'),
-        ('Dunes Hover', 'Aurora over the dunes, head hovering; native 4K'),
+        ('Dunes Hover', 'Aurora over the dunes; the head, rebuilt from its traced outline, hovers with its eyes breathing; native 4K'),
         ('Dunes Ambient', 'Aurora over the dunes, no logo; native 4K'),
         ('Dreamscape', 'Dreamscape Dawn; the head rebuilt from its traced outline, eyes breathing with a soft glow'),
         ('Monolith', "Glowing pillar in a night desert; the astronaut's shadow stays anchored, like a real shadow under a huge light"),
@@ -126,9 +126,10 @@ v4 keeps to one rule: nothing moves on a head that the art itself doesn't light.
 drop the moving studio reflection and play their own painted top-right glare as a glint, and the nebula inside
 the dome now stays exactly as painted. Chrome Glow's glow radiates slowly out from the head's outline and its eyes
 light up as if lit from behind the glass. White Head and Modern Head stay awake with their eyes open, and the eye
-corners are clean, so the line work is exactly as drawn. Dreamscape's head is rebuilt from its traced outline.
+corners are clean, so the line work is exactly as drawn. Dreamscape's and Dunes Hover's heads are rebuilt from
+their traced outlines, filled with the art's own gradient.
 The collections are now Classic (the older wallpapers, White Head first) and Modern (today's head, the Aurora,
-Command Center and Arena art, Modern Head first). The other 16 wallpapers are unchanged from v3.0.
+Command Center and Arena art, Modern Head first). The other 15 wallpapers are unchanged from v3.0.
 
 """ + '\n\n'.join(sections) + f"""
 
@@ -151,7 +152,7 @@ Command Center and Arena art, Modern Head first). The other 16 wallpapers are un
 ## Earlier releases
 
 - [v3.0 The complete collection, re-lit](https://github.com/{SLUG}/releases/tag/v3.0): all 22 wallpapers; the
-  16 not changed in v4 are linked from there.
+  15 not changed in v4 are linked from there.
 - [v2.0 Classic Collection](https://github.com/{SLUG}/releases/tag/v2.0) and
   [v1.0 Originals](https://github.com/{SLUG}/releases/tag/v1.0): the first renders, kept for reference.
 """

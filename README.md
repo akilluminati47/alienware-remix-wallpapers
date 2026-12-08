@@ -20,9 +20,10 @@ v4 keeps to one rule: nothing moves on a head that the art itself doesn't light.
 drop the moving studio reflection and play their own painted top-right glare as a glint, and the nebula inside
 the dome now stays exactly as painted. Chrome Glow's glow radiates slowly out from the head's outline and its eyes
 light up as if lit from behind the glass. White Head and Modern Head stay awake with their eyes open, and the eye
-corners are clean, so the line work is exactly as drawn. Dreamscape's head is rebuilt from its traced outline.
+corners are clean, so the line work is exactly as drawn. Dreamscape's and Dunes Hover's heads are rebuilt from
+their traced outlines, filled with the art's own gradient.
 The collections are now Classic (the older wallpapers, White Head first) and Modern (today's head, the Aurora,
-Command Center and Arena art, Modern Head first). The other 16 wallpapers are unchanged from v3.0.
+Command Center and Arena art, Modern Head first). The other 15 wallpapers are unchanged from v3.0.
 
 ### Classic Collection
 
@@ -49,7 +50,7 @@ Command Center and Arena art, Modern Head first). The other 16 wallpapers are un
 | <img src="previews/Hex-AlienFX.jpg" width="320"> | **Hex AlienFX**<br>Hex grid + chrome head, stock AlienFX colours | [16:9 3840×2160](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Hex-AlienFX_4K-3840x2160-60fps.mp4) (181 MB)<br>[Ultrawide 4096×1728](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Hex-AlienFX_Ultrawide-4096x1728-60fps.mp4) (128 MB) | 20 s |
 | <img src="previews/Negative-Space.jpg" width="320"> | **Negative Space**<br>Black head over a pulsing aurora band | [16:9 3840×2160](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Negative-Space_4K-3840x2160-60fps.mp4) (351 MB)<br>[Ultrawide 4096×1728](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Negative-Space_Ultrawide-4096x1728-60fps.mp4) (287 MB) | 20 s |
 | <img src="previews/Silver-Minimal.jpg" width="320"> | **Silver Minimal**<br>Brushed silver, light running along the disc edge; lettering left exactly as engraved | [16:9 3840×2160](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Silver-Minimal_4K-3840x2160-60fps.mp4) (200 MB)<br>[Ultrawide 4096×1728](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Silver-Minimal_Ultrawide-4096x1728-60fps.mp4) (173 MB) | 20 s |
-| <img src="previews/Dunes-Hover.jpg" width="320"> | **Dunes Hover**<br>Aurora over the dunes, head hovering; native 4K | [16:9 3840×2160](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Dunes-Hover_4K-3840x2160-60fps.mp4) (125 MB)<br>[Ultrawide 4096×1728](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Dunes-Hover_Ultrawide-4096x1728-60fps.mp4) (103 MB) | 20 s |
+| <img src="previews/Dunes-Hover.jpg" width="320"> | **Dunes Hover**<br>Aurora over the dunes; the head, rebuilt from its traced outline, hovers with its eyes breathing; native 4K | [16:9 3840×2160](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v4.0/Dunes-Hover_4K-3840x2160-60fps.mp4) (125 MB)<br>[Ultrawide 4096×1728](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v4.0/Dunes-Hover_Ultrawide-4096x1728-60fps.mp4) (103 MB) | 20 s |
 | <img src="previews/Dunes-Ambient.jpg" width="320"> | **Dunes Ambient**<br>Aurora over the dunes, no logo; native 4K | [16:9 3840×2160](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Dunes-Ambient_4K-3840x2160-60fps.mp4) (122 MB)<br>[Ultrawide 4096×1728](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Dunes-Ambient_Ultrawide-4096x1728-60fps.mp4) (102 MB) | 20 s |
 | <img src="previews/Dreamscape.jpg" width="320"> | **Dreamscape**<br>Dreamscape Dawn; the head rebuilt from its traced outline, eyes breathing with a soft glow | [16:9 3840×2160](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v4.0/Dreamscape_4K-3840x2160-60fps.mp4) (172 MB)<br>[Ultrawide 4096×1728](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v4.0/Dreamscape_Ultrawide-4096x1728-60fps.mp4) (179 MB) | 20 s |
 | <img src="previews/Monolith.jpg" width="320"> | **Monolith**<br>Glowing pillar in a night desert; the astronaut's shadow stays anchored, like a real shadow under a huge light | [16:9 3840×2160](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Monolith_4K-3840x2160-60fps.mp4) (126 MB)<br>[Ultrawide 4096×1728](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/download/v3.0/Monolith_Ultrawide-4096x1728-60fps.mp4) (149 MB) | 20 s |
@@ -75,6 +76,6 @@ Command Center and Arena art, Modern Head first). The other 16 wallpapers are un
 ## Earlier releases
 
 - [v3.0 The complete collection, re-lit](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/tag/v3.0): all 22 wallpapers; the
-  16 not changed in v4 are linked from there.
+  15 not changed in v4 are linked from there.
 - [v2.0 Classic Collection](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/tag/v2.0) and
   [v1.0 Originals](https://github.com/akilluminati47/alienware-remix-wallpapers/releases/tag/v1.0): the first renders, kept for reference.
