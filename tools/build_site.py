@@ -322,7 +322,7 @@ def discord_embed(walls, gif, alt):
         {'type': 10, 'content': "# What's inside"},
         {'type': 10, 'content': '\n'.join(lines)},
         {'type': 1, 'components': [button('Browse the wallpapers', SITE_URL), button('Download', f'{REPO_URL}/releases'),
-                                   button('GitHub', REPO_URL), button('guns.lol', 'https://guns.lol/akilluminati47')]},
+                                   button('GitHub', REPO_URL), button('Links', 'https://links.akilluminati47.pages.dev')]},
         {'type': 10, 'content': 'An unofficial fan project. Not affiliated with Dell Technologies or Alienware.'}]}}
     text = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     size = len(text.encode('utf-8'))
